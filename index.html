@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Moto7 議題掃描</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181c,#ecedf0);--mute:light-dark(#5c6068,#a3a7b0);
+--line:light-dark(#e3e4e8,#2a2d33);--card:light-dark(#f5f6f8,#1b1d21);--red:#d0021b;
+--hi:#d0021b;--md:light-dark(#b26a00,#f0a63a);--lo:light-dark(#6b7280,#8b919c);--ana:light-dark(#fff6e5,#2a2214)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+h1{font:700 clamp(30px,5vw,48px)/1.1 "Noto Sans TC",sans-serif;margin:0}
+h1 small{display:block;font:500 16px/1.4 "Noto Sans TC",sans-serif;opacity:.92;margin-top:6px}
+#fresh{font-size:14px;line-height:1.7;margin-top:12px;opacity:.95}
+#fresh .warn{background:#fff;color:var(--red);font-weight:700;padding:2px 8px;border-radius:6px}
+.tabs{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+.tab{flex:none;font:600 16px "Noto Sans TC",sans-serif;min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tab b{margin-inline-start:6px;background:var(--red);color:#fff;font-size:12px;border-radius:10px;padding:1px 7px}
+main{padding:20px max(5vw,16px) 48px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{font:500 15px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search],select{font:16px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=search]{flex:1 1 200px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.it:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.it{background:var(--card);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;cursor:pointer;border:1px solid transparent;text-align:start;font:inherit;color:inherit}
+.it:hover{border-color:var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tg{padding:2px 9px;border-radius:10px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.lv{font-weight:700;border:0;color:#fff}.lv.高{background:var(--hi)}.lv.中{background:var(--md)}.lv.低{background:var(--lo)}
+.nw{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.it h3{margin:0;font-size:17px;line-height:1.4}
+.it p{margin:0;font-size:15px;color:var(--mute)}
+.it .foot{font-size:13px;color:var(--mute);margin-top:auto;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.it .foot b{color:var(--red);font-weight:500}
+.sc{display:inline-flex;align-items:center;gap:6px}
+.sbar{display:inline-block;width:64px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:10px}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.dw{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:21;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+.dw[hidden],.scrim[hidden]{display:none}
+.dh{display:flex;justify-content:flex-end;padding:8px 12px;border-bottom:1px solid var(--line)}
+.dh button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.db{padding:18px 22px 40px;overflow-y:auto}
+.db h2{font-size:22px;line-height:1.35;margin:10px 0}
+.lead{font-size:17px}
+.sec{margin-top:24px}.sec h4{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.kv{width:100%;border-collapse:collapse;font-size:15px}.kv th{text-align:start;font-weight:500;color:var(--mute);width:34%;padding:8px 12px 8px 0;vertical-align:top;border-bottom:1px solid var(--line)}.kv td{padding:8px 0;border-bottom:1px solid var(--line)}
+.ana{background:var(--ana);padding:10px 14px;border-radius:8px}
+.src a{display:block;padding:6px 0;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.pt{display:grid;grid-template-columns:90px 1fr 36px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Moto7 議題掃描<small>機車・汽車・國際・公共（台灣）・科技　每天 07:05、12:05、17:05 自動掃描（台北時間）</small></h1>
+<div id="fresh"></div>
+</div></header>
+<nav class="tabs" aria-label="看板"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<main><div class="wrap">
+<div class="filters" id="f-field"></div>
+<div class="filters"><span id="f-region"></span><input type="search" id="q" placeholder="搜尋標題、摘要" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="date">依日期（新到舊）</option><option value="score">依評分（高到低）</option></select></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<p class="note">公開版只有議題整理：標題、摘要、數據、來源與評分，不含草稿、寫稿流程與排程。內容為重新整理的文字，細節請點來源連結。評分是內部的「適合做成文章」參考分數，滿分 100。</p>
+</div></main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-label="議題詳細" hidden><div class="dh"><button id="close">關閉</button></div><div class="db" id="db"></div></aside>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//i.test(String(u))?esc(u):"#";
+let D=null,B=null;const ST={};
+const tfmt=s=>{if(!s)return"—";const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+function dateKey(d,asOf){const m=/^(\d+)\/(\d+)/.exec(String(d||""));if(!m)return 0;const now=new Date(asOf||Date.now());let y=now.getFullYear();let t=new Date(y,+m[1]-1,+m[2]);if(t-now>7*864e5)t=new Date(y-1,+m[1]-1,+m[2]);return +t}
+function fresh(){
+  const f=D.fresh||{};const age=(Date.now()-Date.parse(f.asOf))/36e5;
+  const names=D.order.map(b=>{const x=f[b]||{};const l=x.lastNew;return `${D.boards[b].name} 第 ${x.round??"—"} 輪（${tfmt(x.scannedAt)}）・最近新增 ${l?tfmt(l.at)+"（+"+l.added+"）":"—"}`});
+  $("fresh").innerHTML=`資料時間：<b>${tfmt(f.asOf)}</b> ${age>14?`<span class="warn">⚠ 已 ${Math.floor(age)} 小時沒有新資料</span>`:`（${age<1?"不到 1":Math.floor(age)} 小時前）`}<br>${names.map(esc).join("<br>")}`;
+}
+function tabs(){
+  $("tabs").innerHTML=D.order.map(b=>{const n=D.boards[b].items.filter(x=>x.rd===D.boards[b].round||x.upd===D.boards[b].round).length;return `<button class="tab" role="tab" data-b="${b}" aria-selected="${b===B}">${esc(D.boards[b].name)}${n?`<b>${n}</b>`:""}</button>`}).join("");
+}
+function chips(el,arr,k,cur){el.innerHTML=arr.map(v=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(v)}</button>`).join("")}
+function render(){
+  const bd=D.boards[B],s=ST[B];
+  chips($("f-field"),["全部",...bd.fields],"f",s.f);
+  $("f-region").innerHTML=["全部地區","國內","國際"].map(v=>`<button class="chip" data-k="r" data-v="${v}" aria-pressed="${s.r===v}">${v}</button>`).join(" ")+` <button class="chip" data-k="nw" aria-pressed="${s.nw}">只看本輪新增</button>`;
+  if($("q").value!==s.q)$("q").value=s.q;$("sort").value=s.sort;
+  let L=bd.items.filter(x=>(s.f==="全部"||x.f===s.f)&&(s.r==="全部地區"||x.r===s.r)&&(!s.nw||x.rd===bd.round||x.upd===bd.round)&&(!s.q||(x.t+x.s).toLowerCase().includes(s.q.toLowerCase())));
+  L.sort((a,b)=>s.sort==="score"?(b.score?.total||0)-(a.score?.total||0):dateKey(b.d,D.fresh.asOf)-dateKey(a.d,D.fresh.asOf)||(b.rd||0)-(a.rd||0));
+  $("count").textContent=`顯示 ${L.length} / ${bd.items.length} 則`;
+  $("grid").innerHTML=L.length?L.map(x=>{const sc=x.score?.total;return `<button class="it" data-id="${esc(x.id)}"><div class="tags"><span class="tg lv ${esc(x.lv)}">${esc(x.lv)}</span><span class="tg">${esc(x.f)}</span><span class="tg">${esc(x.r)}</span><span class="tg">${esc(x.d)}</span>${x.rd===bd.round||x.upd===bd.round?'<span class="tg nw">本輪'+(x.rd===bd.round?"新增":"更新")+'</span>':""}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><div class="foot"><span>${(x.src||[]).length} 個來源${sc!=null?` <span class="sc">・評分 ${sc}<span class="sbar"><i style="width:${sc}%"></i></span></span>`:""}</span><b>看詳細 ›</b></div></button>`}).join(""):`<div class="empty">${bd.items.length?"沒有符合條件的議題，換個篩選試試。":"這個項目還沒有資料，等下一次掃描。"}</div>`;
+  tabs();
+}
+function detail(id){
+  const x=D.boards[B].items.find(i=>i.id===id);if(!x)return;
+  const facts=(x.facts||[]).length?`<div class="sec"><h4>關鍵數據</h4><table class="kv">${x.facts.map(f=>`<tr><th>${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join("")}</table></div>`:"";
+  const sc=x.score?`<div class="sec"><h4>評分 ${x.score.total} / 100</h4>${Object.entries(x.score.parts).map(([k,v])=>{const mx={台灣關聯:30,時效:20,讀者興趣:20,資料紮實:15,獨特角度:15}[k]||20;return `<div class="pt"><span>${esc(k)}</span><span class="sbar" style="width:100%"><i style="width:${v/mx*100}%"></i></span><span>${v}/${mx}</span></div>`}).join("")}</div>`:"";
+  $("db").innerHTML=`<div class="tags"><span class="tg lv ${esc(x.lv)}">${esc(x.lv)}</span><span class="tg">${esc(x.f)}</span><span class="tg">${esc(x.r)}</span><span class="tg">${esc(x.d)}</span></div><h2>${esc(x.t)}</h2><p class="lead">${esc(x.s)}</p>${facts}${x.bg?`<div class="sec"><h4>背景</h4><p>${esc(x.bg)}</p></div>`:""}${x.impact?`<div class="sec"><h4>影響</h4><p class="ana">${esc(x.impact)}</p></div>`:""}${sc}<div class="sec src"><h4>來源</h4>${(x.src||[]).map(s=>`<a href="${safeUrl(s[2])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}（${esc(s[1])}）</a>`).join("")||"—"}</div>`;
+  $("scrim").hidden=false;$("dw").hidden=false;$("db").scrollTop=0;$("close").focus();history.replaceState(null,"","#"+B+"/"+encodeURIComponent(id));
+}
+function closeD(){$("scrim").hidden=true;$("dw").hidden=true;history.replaceState(null,"","#"+B)}
+function setB(b){B=b;ST[b]=ST[b]||{f:"全部",r:"全部地區",nw:false,q:"",sort:"date"};render();history.replaceState(null,"","#"+b);window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-b]");if(t&&t.classList.contains("tab"))return setB(t.dataset.b);
+  const c=e.target.closest(".chip");if(c){const s=ST[B],k=c.dataset.k;if(k==="nw")s.nw=!s.nw;else s[k]=c.dataset.v;return render()}
+  const it=e.target.closest(".it");if(it)return detail(it.dataset.id);
+  if(e.target.id==="close"||e.target.id==="scrim")closeD();
+});
+$("q").addEventListener("input",e=>{ST[B].q=e.target.value;render()});
+$("sort").addEventListener("change",e=>{ST[B].sort=e.target.value;render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dw").hidden)closeD()});
+fetch("data.json?"+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  D=d;fresh();const h=decodeURIComponent(location.hash.slice(1)).split("/");
+  setB(D.boards[h[0]]?h[0]:D.order[0]);if(h[1])detail(h[1]);
+}).catch(()=>{$("count").textContent="資料載入失敗，請重新整理。"});
+</script>
+</body>
+</html>
